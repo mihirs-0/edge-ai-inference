@@ -1,0 +1,32 @@
+# Edge Device Configuration: Snapdragon 8 Elite (simulated)
+# ===========================================================
+#
+# This profile represents Qualcomm's flagship mobile SoC as of 2025.
+# Values are based on published specifications and developer documentation.
+#
+# Why these specific numbers?
+#   - 16 GB LPDDR5: Standard for flagship Android phones (Galaxy S25 Ultra, etc.)
+#   - 6 GB available for AI: OS + apps consume ~10 GB at steady state
+#   - 51.2 GB/s bandwidth: LPDDR5 at 6400 MT/s, 4 channels, 16-bit each
+#   - 75 TOPS INT8: Hexagon NPU sustained throughput
+#   - 5W sustained: Skin temperature limit (~45C) constrains sustained power
+#
+# Usage:
+#   profile = DeviceProfile.from_yaml("configs/edge_config.yaml")
+
+device_name: "Snapdragon 8 Elite (simulated)"
+
+memory:
+  total_lpddr5_gb: 16
+  available_for_ai_gb: 6
+  bandwidth_gbps: 51.2
+
+compute:
+  npu_tops_int8: 75
+  gpu_tflops_fp16: 4.6
+  cpu_gflops_fp32: 50
+
+thermal:
+  sustained_power_w: 5
+  burst_power_w: 15
+  thermal_throttle_temp_c: 45

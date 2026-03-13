@@ -1,0 +1,37 @@
+# Datacenter Configuration: NVIDIA H100 SXM
+# ============================================
+#
+# This profile represents the datacenter baseline for comparison.
+# The contrast with edge_config.yaml illustrates WHY edge-specific
+# metrics and optimizations are necessary.
+#
+# Key contrasts with Snapdragon 8 Elite:
+#   - Memory bandwidth: 3350 GB/s vs 51.2 GB/s (65x more)
+#   - Available memory: 75 GB vs 6 GB (12.5x more)
+#   - Power budget: 700W vs 5W (140x more)
+#   - Compute: 1979 TFLOPS FP16 vs 4.6 TFLOPS (430x more)
+#
+# The bandwidth gap (65x) is the most important number here.
+# It explains why a model that runs at 100+ tok/s on H100
+# achieves only ~12 tok/s on mobile: decode is bandwidth-bound,
+# and mobile has 65x less bandwidth.
+#
+# Usage:
+#   profile = DeviceProfile.from_yaml("configs/datacenter_config.yaml")
+
+device_name: "NVIDIA H100 SXM"
+
+memory:
+  total_hbm3e_gb: 80
+  available_for_ai_gb: 75
+  bandwidth_gbps: 3350
+
+compute:
+  gpu_tflops_fp8: 3958
+  gpu_tflops_fp16: 1979
+  tensor_cores_int8_tops: 3958
+
+thermal:
+  sustained_power_w: 700
+  burst_power_w: 700
+  thermal_throttle_temp_c: 83
