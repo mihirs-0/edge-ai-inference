@@ -1,0 +1,39 @@
+{
+  "run2": {
+    "prompt_len": 512,
+    "prefill_ms": 700.7288613046209,
+    "prefill_tps": 730.6677779002217,
+    "decode_ms_per_token": 74.6145136685421,
+    "decode_tps": 13.402218292841404,
+    "prefill_ai": 256.0,
+    "decode_ai": 0.5,
+    "speed_ratio": 54.51842090129938,
+    "ttft_ms": 769.1511109781761
+  },
+  "run3": {
+    "prefill_top_op": "aten::add",
+    "prefill_top_op_pct": 26.27529403987602,
+    "prefill_total_ms": 360.90878700000053,
+    "decode_top_op": "aten::cat",
+    "decode_top_op_pct": 25.59464692748014,
+    "decode_total_ms": 1692.385814999998,
+    "prefill_peak_mb": 4301.63525390625,
+    "decode_peak_mb": 4220.197265625,
+    "kv_cache_approx_mb": -81.43798828125,
+    "kv_analytical_mb": 23.71875,
+    "weight_mem_mb": 4196.3515625
+  },
+  "run4": {
+    "fp32_size_mb": 4196.3515625,
+    "fp32_ppl": 13.211467742919922,
+    "fp32_tps": 14.023188785721446,
+    "fp16_size_mb": 2098.17578125,
+    "fp16_ppl": 13.213515281677246,
+    "fp16_tps": 21.765911969987513,
+    "int8_size_mb": 1049.087890625,
+    "int8_ppl": 26.02267074584961,
+    "int8_tps": 7.586894360362256,
+    "int4_size_mb": 524.5439453125,
+    "int4_ppl_est": 13.874191045761108
+  }
+}

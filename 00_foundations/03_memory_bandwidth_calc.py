@@ -110,8 +110,13 @@ PRECISIONS = [
 MEMORY_SYSTEMS = [
     MemorySystem(
         "LPDDR5 (Snapdragon 8 Elite)",
-        50e9,
-        "50 GB/s — typical flagship mobile SoC (shared across CPU/GPU/NPU)",
+        51.2e9,
+        "51.2 GB/s — typical flagship mobile SoC (shared across CPU/GPU/NPU)",
+    ),
+    MemorySystem(
+        "Apple M4 Pro Unified Memory",
+        273e9,
+        "273 GB/s — Apple Silicon unified memory (CPU+GPU+Neural Engine share)",
     ),
     MemorySystem(
         "HBM3e (NVIDIA H100)",
@@ -295,7 +300,8 @@ def generate_comparison_chart() -> None:
     Generate a bar chart comparing decode throughput across configurations.
     Saves to PNG.
     """
-    fig, axes = plt.subplots(1, 2, figsize=(16, 7))
+    n_systems = len(MEMORY_SYSTEMS)
+    fig, axes = plt.subplots(1, n_systems, figsize=(8 * n_systems, 7))
 
     for idx, mem in enumerate(MEMORY_SYSTEMS):
         ax = axes[idx]
@@ -463,6 +469,26 @@ def main():
     print("Generating comparison charts...")
     generate_comparison_chart()
     generate_quantization_impact_chart()
+
+    # TinyLlama-specific calculations
+    print()
+    print("=" * 78)
+    print("   TINYLLAMA 1.1B — Our Reference Model")
+    print("=" * 78)
+    print()
+    print("  TinyLlama-1.1B: 1,100,048,384 parameters")
+    print("  Architecture: 22 layers, 32 Q-heads, 4 KV-heads (GQA), head_dim=64")
+    print()
+
+    tinyllama_params = 1_100_048_384
+    for prec in PRECISIONS:
+        size_gb = model_memory_footprint_gb(tinyllama_params, prec.bytes_per_param)
+        print(f"  At {prec.name}: {size_gb:.2f} GB")
+        for mem in MEMORY_SYSTEMS:
+            bw = mem.bandwidth_bytes_per_sec
+            tps = theoretical_max_tokens_per_sec(tinyllama_params, prec.bytes_per_param, bw)
+            print(f"    → {mem.name}: {tps:.1f} tok/s theoretical max")
+        print()
 
     # Final summary
     print()
